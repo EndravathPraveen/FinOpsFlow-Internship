@@ -1,0 +1,14 @@
+Original_Field,Standardized_Field
+ProviderName,Provider
+BillingAccountId,AccountId
+BillingCurrency,Currency
+BillingPeriodStart,BillingStartDate
+BillingPeriodEnd,BillingEndDate
+ServiceName,Service
+ServiceCategory,ServiceType
+RegionId,Region
+ResourceId,Resource
+ConsumedQuantity,UsageQuantity
+ConsumedUnit,UsageUnit
+BilledCost,BilledCost
+EffectiveCost,EffectiveCost
