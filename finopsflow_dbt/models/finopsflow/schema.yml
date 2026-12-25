@@ -7,15 +7,18 @@ models:
       - name: Provider
         data_tests:
           - not_null
-
       - name: Currency
         data_tests:
           - not_null
-
       - name: BilledCost
         data_tests:
           - not_null
-
       - name: EffectiveCost
         data_tests:
           - not_null
+
+  - name: provider_cost_analysis
+    description: "Aggregated cloud costs by provider and currency."
+
+  - name: service_cost_analysis
+    description: "Aggregated cloud costs by service, service type, and currency."
