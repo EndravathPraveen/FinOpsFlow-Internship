@@ -1,66 +1,104 @@
 # FinOpsFlow – Cloud Cost Intelligence & Unit Economics Engine
 
 ## Project Overview
-FinOpsFlow is a cloud cost analytics project that analyses cloud billing data to understand provider-wise expenses, service costs, and monthly effective costs.
+FinOpsFlow is a cloud cost analytics project that analyzes cloud billing data to understand provider-wise expenses, service costs, and cost trends.
 
 ## Project Objectives
 - Load and explore cloud billing datasets.
-- Analyse cloud spending across providers and services.
-- Validate billing data.
-- Convert CSV data into Parquet format.
+- Clean and validate billing records.
+- Standardize billing data into common fields.
+- Analyze cloud spending across providers and services.
 - Store and query billing data using DuckDB.
-- Generate useful insights from cloud billing records.
+- Build analytical models using dbt.
+- Prepare data for cost-per-user analysis and anomaly detection.
 
 ## Dataset
 - Total Records: 10,000
-- Total Columns: 44
+- Original Columns: 44
+- Providers: AWS, Microsoft, Oracle
+- Currency: USD
 - Format: CSV and Parquet
 - Dataset Location: `dataset/`
+
+Note: The project uses a sample FOCUS-format cloud billing dataset.
 
 ## Technologies Used
 - Python
 - Pandas
+- NumPy
 - PyArrow
-- Parquet
+- CSV and Parquet
 - DuckDB
 - SQL
+- dbt Core
+- dbt-duckdb
 - Git and GitHub
 
+## Week 1 – Data Collection and Cleaning
+- Loaded and explored 10,000 billing records.
+- Performed initial cost analysis.
+- Validated billing data.
+- Removed exact duplicate records.
+- Preserved missing values and negative costs for further investigation.
+- Converted CSV data into Parquet format.
+- Created a DuckDB database and performed SQL queries.
+- Generated a data cleaning report.
+
+## Week 2 – Standardization and dbt Analysis
+- Standardized 10,000 records into 13 common fields.
+- Generated standardized CSV and Parquet datasets.
+- Created field mapping documentation.
+- Integrated standardized data with DuckDB.
+- Performed provider-wise and service-wise SQL analysis.
+- Configured dbt Core with DuckDB.
+- Created three dbt models:
+  1. `stg_cloud_billing`
+  2. `provider_cost_analysis`
+  3. `service_cost_analysis`
+- Implemented four data quality tests.
+- Generated dbt documentation.
+
+### Provider Cost Analysis
+
+| Provider | Records | Billed Cost (USD) | Effective Cost (USD) |
+|---|---:|---:|---:|
+| AWS | 9,441 | 112.1662 | 55.0000 |
+| Microsoft | 491 | 34.0750 | 41.3619 |
+| Oracle | 68 | 5.1889 | 5.0000 |
+
+### dbt Build Verification
+- Models: 3
+- Data quality tests: 4/4 passed
+- Total operations: 7/7 passed
+- Errors: 0
+- Warnings: 0
+
 ## Project Structure
+
 ```text
 FinOpsFlow-Internship/
 ├── dataset/
-│   ├── cloud_billing_data.csv
-│   └── cloud_billing_data.parquet
 ├── src/
-│   ├── data_summary.py
-│   ├── load_data.py
-│   ├── cost_analysis.py
-│   ├── data_validation.py
-│   ├── convert_parquet.py
-│   ├── duckdb_setup.py
-│   └── duckdb_queries.py
-├── app.py
+├── finopsflow_dbt/
+│   └── models/
+│       └── finopsflow/
+│           ├── stg_cloud_billing.sql
+│           ├── provider_cost_analysis.sql
+│           ├── service_cost_analysis.sql
+│           └── schema.yml
+├── REPORT.md
 ├── README.md
+├── app.py
 └── finopsflow.duckdb
 ```
 
-## Week 1 Progress
-1. Dataset loading and exploration.
-2. Initial cloud cost summary.
-3. Provider-wise and service-wise cost analysis.
-4. Data validation.
-5. CSV to Parquet conversion.
-6. DuckDB database setup.
-7. SQL query testing.
-
-## Future Work
-- FOCUS billing data standardization.
-- AWS and Azure billing column mapping.
-- EffectiveCost normalization.
-- Cloud cost aggregation and analysis.
-- Unit economics and dashboard development.
+## Future Work – Weeks 3 and 4
+- Daily Active Users (DAU) integration.
+- Cloud cost per active user calculation.
+- Cost trend analysis.
 - Cost anomaly detection.
+- Dashboard development.
+- Final project report and presentation.
 
 ## Project Status
-Week 1 development completed. Further implementation will continue in Week 2.
+Week 1 and Week 2 technical work completed. Week 3 and Week 4 activities are pending.
